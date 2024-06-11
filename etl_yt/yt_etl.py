@@ -19,7 +19,7 @@ import s3fs
 
 # Configurar la clave de API de Youtube
 
-api_key = 'CLAVE_REVOCADA'
+api_key = 'my_key_api'
 
 # Funcion para obtener todos los comentarios de un video
 

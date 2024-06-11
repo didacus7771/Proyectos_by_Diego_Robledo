@@ -31,7 +31,7 @@ def guardar_datos_en_csv(df, nombre_archivo):
     df.to_csv(nombre_archivo, index=False)
 
 def ejecutar_script(**kwargs):
-    clave_api = 'CLAVE_REVOCADA'
+    clave_api = 'my_key_api'
     ciudad_buenos_aires = 'Buenos Aires, AR'
     fecha_inicio = datetime(2024, 2, 27)
     datos_temperatura = obtener_datos_temperatura(clave_api, ciudad_buenos_aires, fecha_inicio, dias=7)
