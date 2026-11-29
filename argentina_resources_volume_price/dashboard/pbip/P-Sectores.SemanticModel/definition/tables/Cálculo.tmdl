@@ -1,0 +1,18 @@
+table Cálculo
+	lineageTag: 53857035-8af0-51c0-b1e4-d8338346ae1e
+
+	measure 'Control (texto)' = IF ( [Control de la identidad] < 1E-9, "Cierra", "No cierra: revisar" )
+		lineageTag: eb7cbbf0-b665-4cbf-ba03-4c9c76a270e3
+
+	column Cálculo
+		dataType: string
+		lineageTag: cefe80dc-0b4a-573a-a183-be8a8c0e6119
+		summarizeBy: none
+		sourceColumn: [Cálculo]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cálculo = calculated
+		mode: import
+		source = DATATABLE("Cálculo", STRING, {{"Principal"}, {"Control"}})
+

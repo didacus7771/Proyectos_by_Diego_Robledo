@@ -1,0 +1,7 @@
+* text=auto eol=lf
+data/raw/* binary
+*.xls binary
+*.pbix binary
+*.png binary
+*.pdf binary
+*.ipynb text eol=lf

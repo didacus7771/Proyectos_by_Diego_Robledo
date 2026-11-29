@@ -1,0 +1,31 @@
+table dim_anio
+	lineageTag: a5c55f21-d996-5355-8802-325b70098120
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: de82ccd3-de11-5993-9825-08873f09d158
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_dato
+		dataType: string
+		lineageTag: f0c987e4-5a08-54a4-8df5-b0a2d1fe7ee7
+		summarizeBy: none
+		sourceColumn: estado_dato
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_anio = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(ServidorPG, BasePG),
+				    Consulta = Value.NativeQuery(Origen, "select anio, estado_dato from sectores.dim_anio", null)
+				in
+				    Consulta
+
+	annotation PBI_ResultType = Table
+

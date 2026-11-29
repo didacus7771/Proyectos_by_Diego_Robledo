@@ -1,0 +1,47 @@
+table vw_contrib_grupos
+	lineageTag: b88929ae-5000-565c-b106-e3af66a89918
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: bff913aa-e9b1-5499-ad9e-1b42b4c0142c
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		lineageTag: 44c7cecd-6dfa-5a0c-91bc-4a5fe4d669ed
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column contrib_principal
+		dataType: double
+		lineageTag: 51c413bd-9a1e-59e9-80c5-75277b2b1fd6
+		summarizeBy: none
+		sourceColumn: contrib_principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column contrib_control
+		dataType: double
+		lineageTag: c47ac6ba-b496-52c3-805a-9054d48868e9
+		summarizeBy: none
+		sourceColumn: contrib_control
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_contrib_grupos = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(ServidorPG, BasePG),
+				    Consulta = Value.NativeQuery(Origen, "select anio, grupo, contrib_principal::float8 as contrib_principal, contrib_control::float8 as contrib_control from sectores.vw_contrib_grupos", null)
+				in
+				    Consulta
+
+	annotation PBI_ResultType = Table
+

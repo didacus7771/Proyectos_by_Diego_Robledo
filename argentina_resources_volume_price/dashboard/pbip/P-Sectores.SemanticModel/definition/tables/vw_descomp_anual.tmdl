@@ -1,0 +1,87 @@
+table vw_descomp_anual
+	lineageTag: a2c21f17-1c0c-50ee-adfc-c6a5665e3a0d
+
+	column codigo_rama
+		dataType: string
+		lineageTag: 91250df0-9ec3-54d3-a6b2-d4eb6232791b
+		summarizeBy: none
+		sourceColumn: codigo_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: c318fd7c-ccf2-57ce-aa67-d9d3c6d4c676
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column delta_part
+		dataType: double
+		lineageTag: 1eceaabd-3326-5583-8733-00211d148b38
+		summarizeBy: none
+		sourceColumn: delta_part
+
+		annotation SummarizationSetBy = Automatic
+
+	column efecto_volumen
+		dataType: double
+		lineageTag: 967db6e7-a0c4-5d92-80a5-582e924ae479
+		summarizeBy: none
+		sourceColumn: efecto_volumen
+
+		annotation SummarizationSetBy = Automatic
+
+	column efecto_precio
+		dataType: double
+		lineageTag: 30edf1b8-607e-5f04-8e08-54c54131890b
+		summarizeBy: none
+		sourceColumn: efecto_precio
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_rama
+		dataType: string
+		lineageTag: d3286481-564b-5b71-b16b-cf3bfa3c44a7
+		summarizeBy: none
+		sourceColumn: nombre_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: string
+		lineageTag: 629e09c5-32f1-518e-a296-da5ece4fa370
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_padre
+		dataType: string
+		lineageTag: 32ce4c45-2eb3-5b78-b061-523545ffe604
+		summarizeBy: none
+		sourceColumn: codigo_padre
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_dato
+		dataType: string
+		lineageTag: 1b81376e-7b1a-5c75-ae1e-3fa1d3baed2d
+		summarizeBy: none
+		sourceColumn: estado_dato
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_descomp_anual = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(ServidorPG, BasePG),
+				    Consulta = Value.NativeQuery(Origen, "select codigo_rama, anio, delta_part::float8 as delta_part, efecto_volumen::float8 as efecto_volumen, efecto_precio::float8 as efecto_precio, nombre_rama, nivel, codigo_padre, estado_dato from sectores.vw_descomp_anual", null)
+				in
+				    Consulta
+
+	annotation PBI_ResultType = Table
+

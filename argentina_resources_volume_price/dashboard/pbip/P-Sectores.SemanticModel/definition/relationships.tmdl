@@ -1,0 +1,36 @@
+relationship fb67bf40-2ed7-565a-af6e-661bb39f19ea
+	fromColumn: vw_participacion.codigo_rama
+	toColumn: dim_rama.codigo_rama
+
+relationship 5d81b5b4-b949-5089-b59d-51fbff4db4c1
+	fromColumn: vw_descomp_anual.codigo_rama
+	toColumn: dim_rama.codigo_rama
+
+relationship 351ddb1e-dca3-58b9-a4d8-620b0091c4ef
+	fromColumn: vw_descomp_periodos.codigo_rama
+	toColumn: dim_rama.codigo_rama
+
+relationship 3b47e295-666a-5133-9fa3-feaeb376b3b3
+	fromColumn: vw_valor_retenido.codigo_rama
+	toColumn: dim_rama.codigo_rama
+
+relationship 81c62799-c183-5c9d-87d7-42ffb07f63a5
+	fromColumn: vw_participacion.anio
+	toColumn: dim_anio.anio
+
+relationship f5837485-fc56-5115-8402-c0a543dd7490
+	fromColumn: vw_descomp_anual.anio
+	toColumn: dim_anio.anio
+
+relationship a2df1d4c-6547-5f51-9703-ae101e977726
+	fromColumn: vw_contrib_grupos.anio
+	toColumn: dim_anio.anio
+
+relationship 6ab5f036-d0cc-5ab4-853e-6290646772df
+	fromColumn: crecimiento.anio
+	toColumn: dim_anio.anio
+
+relationship 8c10a03b-cdfe-5fd5-8830-b05ea5e83ecf
+	fromColumn: vw_valor_retenido.anio
+	toColumn: dim_anio.anio
+

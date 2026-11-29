@@ -1,0 +1,150 @@
+MEDIDAS Y COLUMNA CALCULADA DEL MODELO P-Sectores
+=================================================
+Generado por src/generar_pbip.py. Origen de datos: PostgreSQL (modo Importar), parámetros ServidorPG y BasePG,
+consultas con Value.NativeQuery y ::float8 en toda columna decimal. Sin credenciales en los archivos.
+Tabla 'Cálculo' (desconectada): dos filas, Principal y Control (selector de la página 4).
+
+COLUMNA CALCULADA
+-----------------
+Nombre: nombre_corto
+Tabla: dim_rama
+Expresión DAX: SWITCH(dim_rama[codigo_rama], "A02", "Ganadería", "C01", "Hidrocarburos", "C02", "Minería metalífera", dim_rama[nombre_rama])
+Formato: texto
+Páginas: 1, 2, 3, 5 (nombre de la rama en ejes, leyendas, segmentador y tabla)
+
+MEDIDAS (tabla Medidas, carpeta Medidas)
+----------------------------------------
+Nombre: Cambio total (pp)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_descomp_periodos[codigo_rama]) && HASONEVALUE(vw_descomp_periodos[periodo]), SUM(vw_descomp_periodos[delta_part]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P1, P3
+Descripción: Cambio de la participación corriente en el período elegido (puntos porcentuales). Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Efecto volumen (pp)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_descomp_periodos[codigo_rama]) && HASONEVALUE(vw_descomp_periodos[periodo]), SUM(vw_descomp_periodos[efecto_volumen]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P1, P3
+Descripción: Parte del cambio total que corresponde al volumen (período elegido). Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Efecto precio (pp)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_descomp_periodos[codigo_rama]) && HASONEVALUE(vw_descomp_periodos[periodo]), SUM(vw_descomp_periodos[efecto_precio]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P1, P3
+Descripción: Parte del cambio total que corresponde al precio relativo (período elegido). Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Cambio anual (pp)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_descomp_anual[codigo_rama]) && HASONEVALUE(vw_descomp_anual[anio]), SUM(vw_descomp_anual[delta_part]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P3
+Descripción: Cambio anual de la participación corriente. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Volumen anual (pp)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_descomp_anual[codigo_rama]) && HASONEVALUE(vw_descomp_anual[anio]), SUM(vw_descomp_anual[efecto_volumen]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P3
+Descripción: Efecto volumen del año. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Precio anual (pp)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_descomp_anual[codigo_rama]) && HASONEVALUE(vw_descomp_anual[anio]), SUM(vw_descomp_anual[efecto_precio]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P3
+Descripción: Efecto precio del año. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Participación corriente (%)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_participacion[codigo_rama]) && HASONEVALUE(vw_participacion[anio]), SUM(vw_participacion[part_corr]))
+Formato: 2 decimales (formatString 0.00)
+Páginas: P2
+Descripción: Participación en el VAB a precios corrientes. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Participación en volumen (%)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_participacion[codigo_rama]) && HASONEVALUE(vw_participacion[anio]), SUM(vw_participacion[part_vol]))
+Formato: 2 decimales (formatString 0.00)
+Páginas: P2
+Descripción: Participación en el VAB a precios de 2004. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Índice de precio relativo (2004 = 1)
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_participacion[codigo_rama]) && HASONEVALUE(vw_participacion[anio]), SUM(vw_participacion[precio_rel]))
+Formato: 2 decimales (formatString 0.00)
+Páginas: P2
+Descripción: Precio de la rama frente al del total, con 2004 = 1. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Años con precio dominante
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_descomp_anual[codigo_rama]), COUNTROWS(FILTER(vw_descomp_anual, ABS(vw_descomp_anual[efecto_precio]) > ABS(vw_descomp_anual[efecto_volumen]))))
+Formato: entero (formatString 0)
+Páginas: P3
+Descripción: Cantidad de años (2011-2025) con |efecto precio| mayor que |efecto volumen|. Devuelve vacío si no hay una sola rama.
+
+Nombre: Aporte (pp)
+Tabla: Medidas
+Expresión DAX: IF(SELECTEDVALUE('Cálculo'[Cálculo], "Principal") = "Control", SUM(vw_contrib_grupos[contrib_control]), SUM(vw_contrib_grupos[contrib_principal]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P4
+Descripción: Aporte al crecimiento real: principal o control según 'Cálculo' (Principal por defecto).
+
+Nombre: Suma de aportes 2011-2025 (pp)
+Tabla: Medidas
+Expresión DAX: CALCULATE([Aporte (pp)], dim_anio[anio] >= 2011, dim_anio[anio] <= 2025)
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P4
+Descripción: Suma de los aportes anuales entre 2011 y 2025.
+
+Nombre: Aporte acumulado (pp)
+Tabla: Medidas
+Expresión DAX: VAR anioActual = MAX ( dim_anio[anio] ) RETURN IF ( HASONEVALUE ( vw_contrib_grupos[grupo] ), CALCULATE ( [Aporte (pp)], FILTER ( ALL ( dim_anio[anio] ), dim_anio[anio] >= 2011 && dim_anio[anio] <= anioActual ) ) )
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P4
+Descripción: Suma de los aportes de cada año desde 2011 hasta el año de cada punto (principal o control según 'Cálculo'). Devuelve vacío si no hay un solo grupo en el contexto.
+
+Nombre: Crecimiento del año (%)
+Tabla: Medidas
+Expresión DAX: IF(SELECTEDVALUE('Cálculo'[Cálculo], "Principal") = "Control", SUM(crecimiento[suma_control_16]), SUM(crecimiento[crec_oficial]))
+Formato: 2 decimales con signo (+0,00;-0,00;0,00) (formatString +0.00;-0.00;0.00)
+Páginas: P4
+Descripción: Crecimiento del VAB: oficial (principal) o suma de los 16 sectores con control, según 'Cálculo'.
+
+Nombre: Valor retenido corriente
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_valor_retenido[codigo_rama]) && HASONEVALUE(vw_valor_retenido[anio]), SUM(vw_valor_retenido[vab_vbp_corr]))
+Formato: 2 decimales (formatString 0.00)
+Páginas: P5
+Descripción: VAB / VBP a precios corrientes. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Valor retenido constante
+Tabla: Medidas
+Expresión DAX: IF(HASONEVALUE(vw_valor_retenido[codigo_rama]) && HASONEVALUE(vw_valor_retenido[anio]), SUM(vw_valor_retenido[vab_vbp_const]))
+Formato: 2 decimales (formatString 0.00)
+Páginas: P5
+Descripción: VAB / VBP a precios de 2004. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+
+Nombre: Control de la identidad
+Tabla: Medidas
+Expresión DAX: MAX(MAXX(vw_descomp_anual, ABS(vw_descomp_anual[delta_part] - vw_descomp_anual[efecto_volumen] - vw_descomp_anual[efecto_precio])), MAXX(vw_descomp_periodos, ABS(vw_descomp_periodos[delta_part] - vw_descomp_periodos[efecto_volumen] - vw_descomp_periodos[efecto_precio])))
+Formato: científico 0,0E+00 (formatString 0.0E+00)
+Páginas: P6
+Descripción: Máximo de |cambio total - efecto volumen - efecto precio| sobre las descomposiciones anual y por períodos.
+
+MEDIDAS AGREGADAS EN POWER BI DESKTOP (cierre de la fase 4; DAX copiado literal del TMDL guardado por Desktop)
+-------------------------------------------------------------------------------------------------------------
+Nombre: Control (texto)
+Tabla: Cálculo
+Expresión DAX: IF ( [Control de la identidad] < 1E-9, "Cierra", "No cierra: revisar" )
+Formato: texto (sin formatString)
+Páginas: P6 (valor de la tarjeta "Volumen + precio = cambio total")
+Descripción: sin descripción en el modelo.
+
+Nombre: Control (detalle)
+Tabla: Medidas
+Expresión DAX: "Diferencia máxima: " & FORMAT ( [Control de la identidad], "0.0E+00" ) & " pp"
+Formato: texto (sin formatString)
+Páginas: P6 (subtítulo dinámico de la tarjeta "Volumen + precio = cambio total")
+Descripción: sin descripción en el modelo.

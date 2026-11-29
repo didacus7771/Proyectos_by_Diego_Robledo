@@ -1,0 +1,10 @@
+expression ServidorPG = "127.0.0.1:5434" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 10a81c59-e369-57aa-b1ba-81f774693cb3
+
+	annotation PBI_ResultType = Text
+
+expression BasePG = "sectores" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bc3e57d3-0f40-5d5a-aed6-abc717ac3d92
+
+	annotation PBI_ResultType = Text
+

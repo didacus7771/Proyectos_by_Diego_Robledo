@@ -1,0 +1,71 @@
+table vw_valor_retenido
+	lineageTag: 14d9ebcf-b757-58e1-a10d-9151767c7bee
+
+	column codigo_rama
+		dataType: string
+		lineageTag: 9034b5a1-25a0-5c07-a87f-d65f2a752566
+		summarizeBy: none
+		sourceColumn: codigo_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 90fd0c6f-de08-5f66-aa60-1e008a020cd8
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column vab_vbp_corr
+		dataType: double
+		lineageTag: e6ed9a42-b75d-5f23-be4d-e4fc6ef602ed
+		summarizeBy: none
+		sourceColumn: vab_vbp_corr
+
+		annotation SummarizationSetBy = Automatic
+
+	column vab_vbp_const
+		dataType: double
+		lineageTag: f3de2154-2d6f-5dd1-be1c-4f7c7c8f6e99
+		summarizeBy: none
+		sourceColumn: vab_vbp_const
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_rama
+		dataType: string
+		lineageTag: 1d4b531f-3f9a-5d63-b54a-df064018af52
+		summarizeBy: none
+		sourceColumn: nombre_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: string
+		lineageTag: bfc6918e-6d89-590c-a732-a3b90da81263
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_dato
+		dataType: string
+		lineageTag: 422cc344-f58e-5c48-9356-7ef130c79a4d
+		summarizeBy: none
+		sourceColumn: estado_dato
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_valor_retenido = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(ServidorPG, BasePG),
+				    Consulta = Value.NativeQuery(Origen, "select codigo_rama, anio, vab_vbp_corr::float8 as vab_vbp_corr, vab_vbp_const::float8 as vab_vbp_const, nombre_rama, nivel, estado_dato from sectores.vw_valor_retenido", null)
+				in
+				    Consulta
+
+	annotation PBI_ResultType = Table
+

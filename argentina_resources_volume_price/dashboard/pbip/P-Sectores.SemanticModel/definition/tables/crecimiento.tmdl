@@ -1,0 +1,47 @@
+table crecimiento
+	lineageTag: f404ecfe-4895-50ff-a2ad-b287f2d528c9
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 72ec856b-4e87-5fae-b3ca-5d2fdf9be0bb
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column crec_oficial
+		dataType: double
+		lineageTag: de12b3e9-da8b-5e3a-8252-c953fd3feef9
+		summarizeBy: none
+		sourceColumn: crec_oficial
+
+		annotation SummarizationSetBy = Automatic
+
+	column suma_principal_16
+		dataType: double
+		lineageTag: 26682993-620a-557d-a99a-1fe95d805d57
+		summarizeBy: none
+		sourceColumn: suma_principal_16
+
+		annotation SummarizationSetBy = Automatic
+
+	column suma_control_16
+		dataType: double
+		lineageTag: a1249796-d300-5bf9-a3be-ee0bd23ee11b
+		summarizeBy: none
+		sourceColumn: suma_control_16
+
+		annotation SummarizationSetBy = Automatic
+
+	partition crecimiento = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(ServidorPG, BasePG),
+				    Consulta = Value.NativeQuery(Origen, "select anio, crec_oficial::float8 as crec_oficial, suma_principal_16::float8 as suma_principal_16, suma_control_16::float8 as suma_control_16 from sectores.crecimiento", null)
+				in
+				    Consulta
+
+	annotation PBI_ResultType = Table
+

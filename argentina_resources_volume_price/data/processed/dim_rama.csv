@@ -1,0 +1,69 @@
+fila_origen,codigo_rama,nombre_rama,nivel,codigo_padre
+6,TOTAL,Total a precios básicos,total,
+8,A,"Agricultura, ganadería, caza y silvicultura",sector,TOTAL
+9,A01,Cultivos agrícolas,subrama,A
+10,A02,Cría de animales,subrama,A
+11,A03,"Servicios agrícolas y pecuarios, excepto los veterinarios",subrama,A
+12,A04,"Caza, repoblación de animales de caza y servicios conexos",subrama,A
+13,A05,Construcciones agropecuarias,subrama,A
+14,A06,"Silvicultura, extracción de madera y servicios conexos",subrama,A
+15,B,Pesca,sector,TOTAL
+16,C,Explotación de minas y canteras,sector,TOTAL
+17,C01,"Extracción de carbón y lignito; extracción de turba. Extracción de petróleo crudo y gas natural; actividades de servicios relacionadas con la extracción de petróleo y gas, excepto las actividades de prospección",subrama,C
+18,C02,Extracción de minerales metalíferos. Explotación de minas y canteras n.c.p.,subrama,C
+19,D,Industria manufacturera,sector,TOTAL
+20,D01,Elaboración de productos alimenticios y bebidas,subrama,D
+21,D02,Elaboración de productos de tabaco,subrama,D
+22,D03,Fabricación de productos textiles,subrama,D
+23,D04,Fabricación de prendas de vestir; terminación y teñido de pieles,subrama,D
+24,D05,"Curtido y terminación de cueros; fabricación de artículos de marroquinería, talabartería y calzado y de sus partes",subrama,D
+25,D06,"Producción de madera y fabricación de productos de madera y corcho, excepto muebles; fabricación de artículos de paja y de materiales trenzables",subrama,D
+26,D07,Fabricación de papel y de productos de papel,subrama,D
+27,D08,Edición e impresión; reproducción de grabaciones,subrama,D
+28,D09,"Fabricación de coque, productos de la refinación del petróleo y combustible nuclear",subrama,D
+29,D10,Fabricación de sustancias y productos químicos,subrama,D
+30,D11,Fabricación de productos de caucho y plástico,subrama,D
+31,D12,Fabricación de productos minerales no metálicos,subrama,D
+32,D13,Fabricación de metales comunes,subrama,D
+33,D14,"Fabricación de productos elaborados de metal, excepto maquinaria y equipo",subrama,D
+34,D15,Fabricación de maquinaria y equipo n.c.p.,subrama,D
+35,D16,"Fabricación de maquinaria de oficina, contabilidad e informática",subrama,D
+36,D17,Fabricación de maquinaria y aparatos eléctricos n.c.p.,subrama,D
+37,D18,"Fabricación de equipos y aparatos de radio, televisión y comunicaciones",subrama,D
+38,D19,"Fabricación de instrumentos médicos, ópticos y de precisión; fabricación de relojes",subrama,D
+39,D20,"Fabricación de vehículos automotores, remolques y semirremolques",subrama,D
+40,D21,Fabricación de equipo de transporte n.c.p.,subrama,D
+41,D22,Fabricación de muebles y colchones; industrias manufactureras n.c.p.,subrama,D
+42,D23,Reciclamiento,subrama,D
+43,D24,"Reparación, mantenimiento e instalación de maquinas y equipos",subrama,D
+44,E,"Electricidad, gas y agua",sector,TOTAL
+45,E01,Generación captación y distribución de energía eléctrica,subrama,E
+46,E02,Fabricación de gas; distribución de combustibles gaseosos por tuberías,subrama,E
+47,E03,"Captación, depuración y distribución de agua",subrama,E
+48,F,Construcción,sector,TOTAL
+49,G,"Comercio mayorista, minorista y reparaciones",sector,TOTAL
+50,H,Hoteles y restaurantes,sector,TOTAL
+51,H01,Hoteles; campamentos y otros tipos de hospedaje temporal,subrama,H
+52,H02,"Restaurantes, bares y cantinas",subrama,H
+53,I,"Transporte, almacenamiento y comunicaciones",sector,TOTAL
+54,I01,Transporte,subrama,I
+55,I02,Comunicaciones,subrama,I
+56,J,Intermediación financiera,sector,TOTAL
+57,J01,Intermediación financiera y otros servicios financieros,subrama,J
+58,J02,Servicios de seguros,subrama,J
+59,J03,Servicios auxiliares a la actividad financiera,subrama,J
+60,K,"Actividades inmobiliarias, empresariales y de alquiler",sector,TOTAL
+61,K01,Servicios inmobiliarios con bienes propios y arrendados,subrama,K
+62,K02,Resto,subrama,K
+63,L,Administración pública y defensa; planes de seguridad social de afiliación obligatoria,sector,TOTAL
+64,M,Enseñanza,sector,TOTAL
+65,M01,Enseñanza Pública,subrama,M
+66,M02,Enseñanza Privada,subrama,M
+67,N,Servicios sociales y de salud,sector,TOTAL
+68,N01,Salud Pública,subrama,N
+69,N02,Salud Privada,subrama,N
+70,O,"Otras actividades de servicios comunitarias, sociales y personales",sector,TOTAL
+71,O01,"Eliminación de desperdicios y aguas residuales, saneamiento y servicios similares",subrama,O
+72,O02,Asociaciones,subrama,O
+73,O03,Servicios culturales y deportivos. Otras actividades,subrama,O
+74,P,Hogares privados con servicio doméstico,sector,TOTAL

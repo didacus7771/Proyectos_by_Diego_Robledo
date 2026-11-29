@@ -1,0 +1,28 @@
+model Model
+	culture: es-AR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-AR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ServidorPG","BasePG","dim_rama","dim_anio","vw_participacion","vw_descomp_anual","vw_descomp_periodos","vw_contrib_grupos","crecimiento","vw_valor_retenido"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_rama
+ref table dim_anio
+ref table vw_participacion
+ref table vw_descomp_anual
+ref table vw_descomp_periodos
+ref table vw_contrib_grupos
+ref table crecimiento
+ref table vw_valor_retenido
+ref table Cálculo
+ref table Medidas
+
+ref cultureInfo es-AR
+

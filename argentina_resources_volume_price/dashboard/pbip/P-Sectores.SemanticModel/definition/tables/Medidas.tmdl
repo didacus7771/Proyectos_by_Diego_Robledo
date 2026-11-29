@@ -1,0 +1,121 @@
+table Medidas
+	lineageTag: 3762ae4f-c5b0-5643-b9da-37a2269aa03a
+
+	/// Cambio de la participación corriente en el período elegido (puntos porcentuales). Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Cambio total (pp)' = IF(HASONEVALUE(vw_descomp_periodos[codigo_rama]) && HASONEVALUE(vw_descomp_periodos[periodo]), SUM(vw_descomp_periodos[delta_part]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: 48f406ce-4241-5f57-b473-17e1ccc2a279
+
+	/// Parte del cambio total que corresponde al volumen (período elegido). Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Efecto volumen (pp)' = IF(HASONEVALUE(vw_descomp_periodos[codigo_rama]) && HASONEVALUE(vw_descomp_periodos[periodo]), SUM(vw_descomp_periodos[efecto_volumen]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: cc2d1e2a-b6d4-5ad9-a1da-71fc45d5d306
+
+	/// Parte del cambio total que corresponde al precio relativo (período elegido). Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Efecto precio (pp)' = IF(HASONEVALUE(vw_descomp_periodos[codigo_rama]) && HASONEVALUE(vw_descomp_periodos[periodo]), SUM(vw_descomp_periodos[efecto_precio]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: 6d83a30a-9f0e-56f0-9f11-8c50a2cb02c9
+
+	/// Cambio anual de la participación corriente. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Cambio anual (pp)' = IF(HASONEVALUE(vw_descomp_anual[codigo_rama]) && HASONEVALUE(vw_descomp_anual[anio]), SUM(vw_descomp_anual[delta_part]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: 4dd5ba3b-836b-5fa6-85a6-cb84b0fa2103
+
+	/// Efecto volumen del año. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Volumen anual (pp)' = IF(HASONEVALUE(vw_descomp_anual[codigo_rama]) && HASONEVALUE(vw_descomp_anual[anio]), SUM(vw_descomp_anual[efecto_volumen]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: adf9028f-19a5-533d-80a6-422ff7ff5036
+
+	/// Efecto precio del año. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Precio anual (pp)' = IF(HASONEVALUE(vw_descomp_anual[codigo_rama]) && HASONEVALUE(vw_descomp_anual[anio]), SUM(vw_descomp_anual[efecto_precio]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: 529e9615-4a45-579f-b8f3-12ddf3b49c24
+
+	/// Participación en el VAB a precios corrientes. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Participación corriente (%)' = IF(HASONEVALUE(vw_participacion[codigo_rama]) && HASONEVALUE(vw_participacion[anio]), SUM(vw_participacion[part_corr]))
+		formatString: 0.00
+		displayFolder: Medidas
+		lineageTag: 98c16ec8-2b29-5a3f-b76d-21e0c72f93a6
+
+	/// Participación en el VAB a precios de 2004. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Participación en volumen (%)' = IF(HASONEVALUE(vw_participacion[codigo_rama]) && HASONEVALUE(vw_participacion[anio]), SUM(vw_participacion[part_vol]))
+		formatString: 0.00
+		displayFolder: Medidas
+		lineageTag: ac7d7fa4-c060-5324-b7b5-b007cf715a90
+
+	/// Precio de la rama frente al del total, con 2004 = 1. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Índice de precio relativo (2004 = 1)' = IF(HASONEVALUE(vw_participacion[codigo_rama]) && HASONEVALUE(vw_participacion[anio]), SUM(vw_participacion[precio_rel]))
+		formatString: 0.00
+		displayFolder: Medidas
+		lineageTag: dd3bde88-4028-5d29-81bc-e24d95dd781b
+
+	/// Cantidad de años (2011-2025) con |efecto precio| mayor que |efecto volumen|. Devuelve vacío si no hay una sola rama.
+	measure 'Años con precio dominante' = IF(HASONEVALUE(vw_descomp_anual[codigo_rama]), COUNTROWS(FILTER(vw_descomp_anual, ABS(vw_descomp_anual[efecto_precio]) > ABS(vw_descomp_anual[efecto_volumen]))))
+		formatString: 0
+		displayFolder: Medidas
+		lineageTag: fb697976-59eb-5a99-a855-5a3c1241ff5a
+
+	/// Aporte al crecimiento real: principal o control según 'Cálculo' (Principal por defecto).
+	measure 'Aporte (pp)' = IF(SELECTEDVALUE('Cálculo'[Cálculo], "Principal") = "Control", SUM(vw_contrib_grupos[contrib_control]), SUM(vw_contrib_grupos[contrib_principal]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: b7a31bdb-22d7-5e7e-9ab3-d1c452d7076b
+
+	/// Suma de los aportes anuales entre 2011 y 2025.
+	measure 'Suma de aportes 2011-2025 (pp)' = CALCULATE([Aporte (pp)], dim_anio[anio] >= 2011, dim_anio[anio] <= 2025)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: 4c091bff-732a-5c7d-87ef-f70b438ced90
+
+	/// Suma de los aportes de cada año desde 2011 hasta el año de cada punto (principal o control según 'Cálculo'). Devuelve vacío si no hay un solo grupo en el contexto.
+	measure 'Aporte acumulado (pp)' = VAR anioActual = MAX ( dim_anio[anio] ) RETURN IF ( HASONEVALUE ( vw_contrib_grupos[grupo] ), CALCULATE ( [Aporte (pp)], FILTER ( ALL ( dim_anio[anio] ), dim_anio[anio] >= 2011 && dim_anio[anio] <= anioActual ) ) )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: 1eb7eb81-81dc-5ab4-8501-5e06d741a1b3
+
+	/// Crecimiento del VAB: oficial (principal) o suma de los 16 sectores con control, según 'Cálculo'.
+	measure 'Crecimiento del año (%)' = IF(SELECTEDVALUE('Cálculo'[Cálculo], "Principal") = "Control", SUM(crecimiento[suma_control_16]), SUM(crecimiento[crec_oficial]))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Medidas
+		lineageTag: b1e97238-c839-5128-97e1-fbb2201f6a2e
+
+	/// VAB / VBP a precios corrientes. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Valor retenido corriente' = IF(HASONEVALUE(vw_valor_retenido[codigo_rama]) && HASONEVALUE(vw_valor_retenido[anio]), SUM(vw_valor_retenido[vab_vbp_corr]))
+		formatString: 0.00
+		displayFolder: Medidas
+		lineageTag: 9e0189d2-e878-5070-af04-caf4e0f139b3
+
+	/// VAB / VBP a precios de 2004. Devuelve vacío si no hay una sola rama y un solo período (o año) en el contexto.
+	measure 'Valor retenido constante' = IF(HASONEVALUE(vw_valor_retenido[codigo_rama]) && HASONEVALUE(vw_valor_retenido[anio]), SUM(vw_valor_retenido[vab_vbp_const]))
+		formatString: 0.00
+		displayFolder: Medidas
+		lineageTag: d31ad701-936e-585d-ac0a-000afc5fdc68
+
+	/// Máximo de |cambio total - efecto volumen - efecto precio| sobre las descomposiciones anual y por períodos.
+	measure 'Control de la identidad' = MAX(MAXX(vw_descomp_anual, ABS(vw_descomp_anual[delta_part] - vw_descomp_anual[efecto_volumen] - vw_descomp_anual[efecto_precio])), MAXX(vw_descomp_periodos, ABS(vw_descomp_periodos[delta_part] - vw_descomp_periodos[efecto_volumen] - vw_descomp_periodos[efecto_precio])))
+		formatString: 0.0E+00
+		displayFolder: Medidas
+		lineageTag: 99e853cf-9f91-516f-90ad-1cd38f5ce2e1
+
+	measure 'Control (detalle)' = "Diferencia máxima: " & FORMAT ( [Control de la identidad], "0.0E+00" ) & " pp"
+		lineageTag: e687c38c-768d-4d28-b044-34d5447273f7
+
+	column Medidas
+		dataType: string
+		isHidden
+		lineageTag: f524e557-aa1f-594c-9c50-c2bbf97c30e8
+		summarizeBy: none
+		sourceColumn: [Medidas]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = DATATABLE("Medidas", STRING, {{""}})
+

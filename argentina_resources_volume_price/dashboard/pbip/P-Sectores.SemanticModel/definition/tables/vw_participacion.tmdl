@@ -1,0 +1,87 @@
+table vw_participacion
+	lineageTag: f2a5e764-8884-58e5-beff-580ca7c29f7b
+
+	column codigo_rama
+		dataType: string
+		lineageTag: f7d25fd8-7d80-5149-b26d-c78acfa6c3f0
+		summarizeBy: none
+		sourceColumn: codigo_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 79525a92-0fcd-5fc8-a6f2-c90093b8c249
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_corr
+		dataType: double
+		lineageTag: 01d5df84-7ea3-5a40-a055-0815a3c14da8
+		summarizeBy: none
+		sourceColumn: part_corr
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_vol
+		dataType: double
+		lineageTag: 5757150b-3c3c-5c31-8ed2-4b21b628b34e
+		summarizeBy: none
+		sourceColumn: part_vol
+
+		annotation SummarizationSetBy = Automatic
+
+	column precio_rel
+		dataType: double
+		lineageTag: 809b73b9-3f93-508f-b139-93cd9765ddbd
+		summarizeBy: none
+		sourceColumn: precio_rel
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_rama
+		dataType: string
+		lineageTag: c8415da8-3580-5a61-87ba-43c0fb55b8a4
+		summarizeBy: none
+		sourceColumn: nombre_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: string
+		lineageTag: 942dba64-eb3b-5d13-b831-a86c217dde39
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_padre
+		dataType: string
+		lineageTag: 29425a0e-304a-53c7-b195-19dfdb335919
+		summarizeBy: none
+		sourceColumn: codigo_padre
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado_dato
+		dataType: string
+		lineageTag: 2af8b2df-a7ac-542b-b478-5571c2f3d37a
+		summarizeBy: none
+		sourceColumn: estado_dato
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_participacion = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(ServidorPG, BasePG),
+				    Consulta = Value.NativeQuery(Origen, "select codigo_rama, anio, part_corr::float8 as part_corr, part_vol::float8 as part_vol, precio_rel::float8 as precio_rel, nombre_rama, nivel, codigo_padre, estado_dato from sectores.vw_participacion", null)
+				in
+				    Consulta
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 535.20001220703125,
+        "y": 86.4000015258789
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1219.9484656235416,
+            "y": 357.51147617335528
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "3762ae4f-c5b0-5643-b9da-37a2269aa03a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1503.9484656235416,
+            "y": 407.51147617335528
+          },
+          "nodeIndex": "Cálculo",
+          "nodeLineageTag": "53857035-8af0-51c0-b1e4-d8338346ae1e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 520.52144631113708,
+            "y": 789.02295234671055
+          },
+          "nodeIndex": "crecimiento",
+          "nodeLineageTag": "f404ecfe-4895-50ff-a2ad-b287f2d528c9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 627.81542469564965
+          },
+          "nodeIndex": "dim_anio",
+          "nodeLineageTag": "a5c55f21-d996-5355-8802-325b70098120",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 985.94846562354155,
+            "y": 323.40140659221817
+          },
+          "nodeIndex": "dim_rama",
+          "nodeLineageTag": "a7375083-a47c-5e68-86a7-8e15da827345",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 193.57717051293548,
+            "y": 140.63950071530371
+          },
+          "nodeIndex": "vw_contrib_grupos",
+          "nodeLineageTag": "b88929ae-5000-565c-b106-e3af66a89918",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 807.76156935149925,
+            "y": 600.703981780124
+          },
+          "nodeIndex": "vw_descomp_anual",
+          "nodeLineageTag": "a2c21f17-1c0c-50ee-adfc-c6a5665e3a0d",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.59617516037122,
+            "y": 410.51634176119342
+          },
+          "nodeIndex": "vw_descomp_periodos",
+          "nodeLineageTag": "64aea449-e32c-5c03-a4a2-6e4647392ee5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 480.79468816415249,
+            "y": -50
+          },
+          "nodeIndex": "vw_participacion",
+          "nodeLineageTag": "f2a5e764-8884-58e5-beff-580ca7c29f7b",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620.84180657829233,
+            "y": 299.35888084557979
+          },
+          "nodeIndex": "vw_valor_retenido",
+          "nodeLineageTag": "14d9ebcf-b757-58e1-a10d-9151767c7bee",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

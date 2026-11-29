@@ -1,0 +1,123 @@
+table vw_descomp_periodos
+	lineageTag: 64aea449-e32c-5c03-a4a2-6e4647392ee5
+
+	column codigo_rama
+		dataType: string
+		lineageTag: 75cc4ec0-3967-599a-881c-110e68946d8c
+		summarizeBy: none
+		sourceColumn: codigo_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		lineageTag: 315d6bd0-2ecf-5fc6-8a8a-a00bcc33a104
+		summarizeBy: none
+		sourceColumn: periodo
+		sortByColumn: orden_periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 64e26ecc-3c2d-5fb0-835b-8c1f98ac15c4
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio_ini
+		dataType: int64
+		formatString: 0
+		lineageTag: d861c82d-8007-5cd7-bad1-63cc6f6bfeb0
+		summarizeBy: none
+		sourceColumn: anio_ini
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio_fin
+		dataType: int64
+		formatString: 0
+		lineageTag: 95fe0f1e-8552-5699-b9bd-85e7037fe6ad
+		summarizeBy: none
+		sourceColumn: anio_fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_ini
+		dataType: double
+		lineageTag: 9609e623-4aad-5562-bb60-272a20240c9b
+		summarizeBy: none
+		sourceColumn: part_ini
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_fin
+		dataType: double
+		lineageTag: 615b8c77-fdfc-5980-a070-fa01929c5173
+		summarizeBy: none
+		sourceColumn: part_fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column delta_part
+		dataType: double
+		lineageTag: b0074cc9-2e2f-54dc-b6f0-74307f404e5d
+		summarizeBy: none
+		sourceColumn: delta_part
+
+		annotation SummarizationSetBy = Automatic
+
+	column efecto_volumen
+		dataType: double
+		lineageTag: 6c5926aa-0039-5a9d-912a-8cd62d98fa19
+		summarizeBy: none
+		sourceColumn: efecto_volumen
+
+		annotation SummarizationSetBy = Automatic
+
+	column efecto_precio
+		dataType: double
+		lineageTag: 357f9d97-60e2-5b69-a085-60def1478c09
+		summarizeBy: none
+		sourceColumn: efecto_precio
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_rama
+		dataType: string
+		lineageTag: 28c9aa4f-5931-53d4-bf6a-45ec17693a95
+		summarizeBy: none
+		sourceColumn: nombre_rama
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel
+		dataType: string
+		lineageTag: ec519ddf-0763-5ce7-9cad-ece9dd11eab1
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column orden_periodo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7235b4b3-a2e0-51ec-b116-f9dec20781c3
+		summarizeBy: none
+		sourceColumn: orden_periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_descomp_periodos = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database(ServidorPG, BasePG),
+				    Consulta = Value.NativeQuery(Origen, "select codigo_rama, periodo, tipo, anio_ini, anio_fin, part_ini::float8 as part_ini, part_fin::float8 as part_fin, delta_part::float8 as delta_part, efecto_volumen::float8 as efecto_volumen, efecto_precio::float8 as efecto_precio, nombre_rama, nivel, case periodo when '2010-2015' then 1 when '2015-2020' then 2 when '2020-2025' then 3 when '2010-2025' then 4 else 5 end as orden_periodo from sectores.vw_descomp_periodos", null)
+				in
+				    Consulta
+
+	annotation PBI_ResultType = Table
+

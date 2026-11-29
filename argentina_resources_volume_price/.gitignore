@@ -1,0 +1,7 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+dashboard/pbip/**/.pbi/localSettings.json
+dashboard/pbip/**/.pbi/cache.abf
