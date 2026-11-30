@@ -1,33 +1,31 @@
-# Para la estructura del DataFrame
+"""Comentarios de primer nivel de un video de YouTube (YouTube Data API v3) a un CSV.
+
+Uso:
+    export YOUTUBE_API_KEY=tu_clave   (en PowerShell: $env:YOUTUBE_API_KEY = "tu_clave")
+    python yt_etl.py ID_DEL_VIDEO     (o definir la variable VIDEO_ID)
+
+La salida va a data/comentarios_<ID_DEL_VIDEO>.csv (data/ está ignorada por git).
+"""
+import os
+import sys
+from pathlib import Path
 
 import pandas as pd
-
-# Para interactuar con la API de Youtube
-
 from googleapiclient.discovery import build
 
-
-# Bibliotecas de autenticacion para Google Api
-
-from google_auth_oauthlib.flow import InstalledAppFlow
-from google.auth.transport.requests import Request
-
-# Para interactuar con Amazon S3
-
-import s3fs
+CARPETA_DATOS = Path(__file__).resolve().parent / "data"
 
 
-# Configurar la clave de API de Youtube
+def leer_variable(nombre, descripcion):
+    valor = os.environ.get(nombre)
+    if not valor:
+        sys.exit(f"Falta la variable de entorno {nombre} ({descripcion}).")
+    return valor
 
-api_key = 'my_key_api'
-
-# Funcion para obtener todos los comentarios de un video
-
-from googleapiclient.discovery import build
-import pandas as pd
 
 def get_video_comments(api_key, video_id):
-    youtube = build('youtube', 'v3', developerKey=api_key)
+    """Devuelve autores y textos de los comentarios de primer nivel (sin respuestas)."""
+    youtube = build("youtube", "v3", developerKey=api_key)
 
     users = []
     comments = []
@@ -35,43 +33,37 @@ def get_video_comments(api_key, video_id):
 
     while True:
         comments_response = youtube.commentThreads().list(
-            part='snippet',
+            part="snippet",
             videoId=video_id,
-            textFormat='plainText',
+            textFormat="plainText",
             maxResults=100,
-            pageToken=next_page_token
+            pageToken=next_page_token,
         ).execute()
 
-        # Recorrer los comentarios y agregar información del usuario y comentario a las listas
-        for item in comments_response['items']:
-            user_info = item['snippet']['topLevelComment']['snippet']['authorDisplayName']
-            comment_text = item['snippet']['topLevelComment']['snippet']['textDisplay']
-            users.append(user_info)
-            comments.append(comment_text)
+        for item in comments_response["items"]:
+            snippet = item["snippet"]["topLevelComment"]["snippet"]
+            users.append(snippet["authorDisplayName"])
+            comments.append(snippet["textDisplay"])
 
-        # Verificar si hay más páginas de comentarios
-        next_page_token = comments_response.get('nextPageToken')
+        next_page_token = comments_response.get("nextPageToken")
         if not next_page_token:
             break
 
-    return users, comments  # Devolver dos listas separadas para usuarios y comentarios
+    return users, comments
+
+
+def ejecutar(video_id=None):
+    api_key = leer_variable("YOUTUBE_API_KEY", "clave de la YouTube Data API v3")
+    if video_id is None:
+        video_id = leer_variable("VIDEO_ID", "ID del video, o pasarlo como argumento")
+    users, comments = get_video_comments(api_key, video_id)
+    df = pd.DataFrame({"Usuario": users, "Comentario": comments})
+    CARPETA_DATOS.mkdir(exist_ok=True)
+    salida = CARPETA_DATOS / f"comentarios_{video_id}.csv"
+    df.to_csv(salida, index=False)
+    return salida, len(df)
+
 
 if __name__ == "__main__":
-    # Ejemplo de uso
-    users, comments = get_video_comments('CLAVE_REVOCADA', 'wxjxNE1Ddng')
-
-    # Crear el DataFrame
-    df = pd.DataFrame({'Usuario': users, 'Comentario': comments})
-    df.to_csv('comentarios_video_dross.csv')
-
-
-# Imprimir los nombres de usuarios y comentarios
-# for i, data in enumerate(video_data, start=1):
-    #user = data['user']
-    #comment = data['comment']
-    #print(f"Usuario {i}: {user}\nComentario: {comment}\n")
-    
-
-
-
-
+    salida, filas = ejecutar(sys.argv[1] if len(sys.argv) > 1 else None)
+    print(f"{filas} comentarios en {salida.name}")

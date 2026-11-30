@@ -1,34 +1,34 @@
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+"""DAG diario: descarga los comentarios de primer nivel del video indicado en VIDEO_ID.
+
+Copiar dag.py y yt_etl.py a la carpeta dags/ de Airflow y definir YOUTUBE_API_KEY y
+VIDEO_ID en el entorno de los workers.
+"""
 from datetime import datetime, timedelta
-import subprocess
 
-# ...
+from airflow import DAG
 
-def ejecutar_script():
-    ruta_script = "/home/didacus7771/proyectos/etl_yt"
-    subprocess.run(["python", ruta_script])
+try:  # Airflow 3
+    from airflow.providers.standard.operators.python import PythonOperator
+except ImportError:  # Airflow 2
+    from airflow.operators.python import PythonOperator
+
+from yt_etl import ejecutar
 
 default_args = {
-    'owner': 'tu_nombre',
-    'start_date': datetime(2024, 1, 1),
-    'retries': 1,
-    'retry_delay': timedelta(minutes=5),
+    "owner": "didacus7771",
+    "retries": 1,
+    "retry_delay": timedelta(minutes=5),
 }
 
-dag = DAG(
-    'mi_dag',
+with DAG(
+    dag_id="youtube_comments_daily",
     default_args=default_args,
-    description='Un pipeline simple en Apache Airflow',
-    schedule_interval=timedelta(days=1),
-)
-
-tarea_ejecutar_script = PythonOperator(
-    task_id='ejecutar_script',
-    python_callable=ejecutar_script,
-    dag=dag,
-)
-
-# Otras tareas...
-
-tarea_ejecutar_script  # Asocia la tarea al DAG
+    description="Comentarios de primer nivel de un video de YouTube a un CSV",
+    start_date=datetime(2024, 1, 1),
+    schedule=timedelta(days=1),
+    catchup=False,
+) as dag:
+    PythonOperator(
+        task_id="descargar_comentarios",
+        python_callable=ejecutar,
+    )

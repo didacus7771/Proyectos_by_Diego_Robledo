@@ -1,9 +1,2 @@
-configparser
-matplotlib
-missingno
-numpy
-pandas
-pyreadr
-seaborn
-session_info
-pip
+google-api-python-client==2.202.0
+pandas==3.1.1
