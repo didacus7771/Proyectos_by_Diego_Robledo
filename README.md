@@ -26,10 +26,10 @@ Practice pipelines focused on tooling (APIs, Airflow, Docker, Airbyte, Snowflake
 
 | Folder | What it does |
 |---|---|
-| [weather_aws_airflow](weather_aws_airflow) | Pulls the 7-day forecast for Buenos Aires from the OpenWeatherMap API and schedules it daily with Airflow. |
+| [weather_airflow](weather_airflow) | Pulls the 5-day forecast for Buenos Aires from the OpenWeatherMap API once a day with Airflow and appends it to a CSV without duplicates. |
 | [etl_yt](etl_yt) | Extracts the comments of a YouTube video with the YouTube Data API v3, with an Airflow DAG. |
 | [inflation_rate_project](inflation_rate_project) | Cleans a global inflation CSV (196 countries) with pandas, loads it into PostgreSQL on Docker and syncs it to Snowflake with Airbyte. |
-| [forestation_proyect](forestation_proyect) | The same pipeline applied to forest-area data by continent. |
+| [forest_area_etl](forest_area_etl) | The same pipeline applied to forest-area data by continent. |
 
 ## Contact
 
