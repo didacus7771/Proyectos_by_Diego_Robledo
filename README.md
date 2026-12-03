@@ -2,6 +2,8 @@
 
 End-to-end data analysis projects built on public Argentine data: ingestion and cleaning, SQL modelling, analysis, a Power BI dashboard and a recommendation written in plain language. Each project starts from a business question and the decision it supports, and ends in a reproducible repository with its limits stated.
 
+**Portfolio site:** [didacus7771.github.io](https://didacus7771.github.io), with the story of each project in English and Spanish.
+
 *Versión en español más abajo.*
 
 ## Featured projects
@@ -33,11 +35,13 @@ Practice pipelines focused on tooling (APIs, Airflow, Docker, Airbyte, Snowflake
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/diego-robledo-00829026b) · Licenses: see each project folder.
+[LinkedIn](https://www.linkedin.com/in/diego-robledo-00829026b) · [Portfolio site](https://didacus7771.github.io) · Licenses: see each project folder.
 
 ---
 
 ## En español
+
+**Sitio del portafolio:** [didacus7771.github.io](https://didacus7771.github.io), con el relato de cada proyecto en español e inglés.
 
 Proyectos de análisis de datos de punta a punta con datos públicos de Argentina: ingesta y limpieza, modelo en SQL, análisis, tablero de Power BI y una recomendación en lenguaje simple. Cada proyecto parte de una pregunta de negocio y de la decisión que habilita, y termina en un repositorio reproducible con sus límites declarados.
 
@@ -47,4 +51,4 @@ Proyectos de análisis de datos de punta a punta con datos públicos de Argentin
 
 **Proyectos anteriores (2024):** pipelines de práctica con APIs, Airflow, Docker, Airbyte y Snowflake, sin pregunta de negocio ni tablero.
 
-Contacto: [LinkedIn](https://www.linkedin.com/in/diego-robledo-00829026b).
+Contacto: [LinkedIn](https://www.linkedin.com/in/diego-robledo-00829026b) · [Sitio del portafolio](https://didacus7771.github.io).
